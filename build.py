@@ -121,9 +121,9 @@ def ad_unit(slot):
 def legal():
     """每頁頁尾的 Cookie 說明（core §6）"""
     return (f'<p class="kh-legal">'
-            f'{L("当サイトはアクセス解析（Google Analytics）と広告配信（Google AdSense）のためにCookieを使用し、一部にアフィリエイトリンクを含みます。",
-                 "本站使用 Cookie 進行流量分析（Google Analytics）與顯示廣告（Google AdSense），部分連結為聯盟連結。",
-                 "This site uses cookies for analytics (Google Analytics) and ads (Google AdSense), and some links are affiliate links. ")}'
+            f'{L("当サイトはアクセス解析（Google Analytics、Microsoft Clarity）と広告配信（Google AdSense）のためにCookieを使用し、一部にアフィリエイトリンクを含みます。",
+                 "本站使用 Cookie 進行流量分析（Google Analytics、Microsoft Clarity）與顯示廣告（Google AdSense），部分連結為聯盟連結。",
+                 "This site uses cookies for analytics (Google Analytics, Microsoft Clarity) and ads (Google AdSense), and some links are affiliate links. ")}'
             f'<a href="{PRIVACY}">{L("プライバシーポリシー", "隱私權政策", "Privacy")}</a></p>')
 
 
