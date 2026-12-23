@@ -47,7 +47,7 @@ def T(p, k):
     return L(E(p['ja'].get(k, '')), E(p['zh'].get(k, '')), E(p.get('en', p['ja']).get(k, '')))
 
 
-def head(title_ja, title_zh, title_en, desc, path, og_img, story_id, color='#c8707e', noindex=False, ads=False, page_title=None, lang='ja'):
+def head(title_ja, title_zh, title_en, desc, path, og_img, story_id, color='#c8707e', noindex=False, ads=False, lang='ja', *, page_title):
     """path 是不含語言前綴的路徑（例：/0101/）；lang 決定這一頁的網址、<html lang>、title 與 description"""
     titles = {'ja': title_ja, 'zh': title_zh, 'en': title_en}
     desc = desc[lang] if isinstance(desc, dict) else desc
@@ -98,7 +98,7 @@ def head(title_ja, title_zh, title_en, desc, path, og_img, story_id, color='#c87
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
 gtag('js',new Date());
-gtag('set',{{story_id:'{story_id}',page_lang:window.HY_PAGE_LANG,content_group:'poem'{f",page_title:'{page_title}'" if page_title else ''}}});
+gtag('set',{{story_id:'{story_id}',page_lang:window.HY_PAGE_LANG,content_group:'poem',page_title:'{page_title}'}});
 gtag('config','{SITE['ga4']}',{{cookie_domain:'.knittinghiyori.com'}});
 </script>
 <meta name="spec-version" content="{SPEC}">
@@ -243,7 +243,7 @@ def build_home(lang='ja'):
             'zh': '8月冬眠中的一年份的詩。一天一首，365 首短詩，以日文、中文與英文書寫。',
             'en': 'A year of poems by 8月冬眠中: one short poem a day, 365 in all, in Japanese, Chinese and English.'}
     out = head('8月冬眠中｜365日の詩', '8月冬眠中｜365 天的詩', '8月冬眠中 | 365 Days of Poems',
-               desc, '/', '/og.png', 'poem-hub', ads=True, lang=lang)
+               desc, '/', '/og.png', 'poem-hub', ads=True, lang=lang, page_title='poem|詩|首頁|365天的詩')
     out += f'''<body>
 <div class="wrap">
 <div class="bar kh-brand-row">{BRAND}{lang_switch('/', lang)}</div>
@@ -300,7 +300,8 @@ def build_poem(i, p, lang='ja'):
     nl = (f'<a href="{P}/{nxt["id"]}/" rel="next">{T(nxt, "title")} ›</a>' if nxt else '<span class="off" aria-hidden="true">›</span>')
     desc = {k: v.get('lead') or ''.join(v['stanzas'][0]) for k, v in (('ja', ja), ('zh', zh), ('en', en))}
     out = head(f'「{ja["title"]}」｜8月冬眠中 {pid}', f'〈{zh["title"]}〉｜8月冬眠中 {pid}', f'“{en["title"]}” | 8月冬眠中 {pid}',
-               desc, f'/{pid}/', f'/{pid}/og.png', f'poem-{pid}', c, ads=True, lang=lang)
+               desc, f'/{pid}/', f'/{pid}/og.png', f'poem-{pid}', c, ads=True, lang=lang,
+               page_title=f'poem|詩|{pid} {zh["title"]}|365天的詩')
     out += f'''<body>
 <div class="wrap">
 <div class="bar kh-brand-row">{BRAND}{lang_switch(f'/{pid}/', lang)}</div>
@@ -358,7 +359,7 @@ def build_404():
                     for k, (t, st) in msg.items())
     out = head('ページが見つかりません｜8月冬眠中', '找不到這一頁｜8月冬眠中', 'Page not found | 8月冬眠中',
                'お探しのページは見つかりませんでした。', '/404.html', '/og.png', 'poem-404', c, noindex=True,
-               page_title='詩|404|找不到頁面')
+               page_title='poem|詩|404|找不到頁面')
     out += f'''<body>
 <div class="wrap">
 <div class="bar kh-brand-row">{BRAND}{lang_switch()}</div>
