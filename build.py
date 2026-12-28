@@ -21,7 +21,6 @@ E = html.escape
 V = hashlib.md5(b''.join(open(os.path.join(ROOT, 'assets', f), 'rb').read() for f in ('style.css', 'app.js'))).hexdigest()[:8]
 
 # 變現與規範（knittinghiyori-specs core §1、§2、§4、§6；poem.md）
-DRIVE = 'https://emrld.ltd/NTc4NjIw.js?t=578620'  # Travelpayouts Drive，poem 專用
 AD_CLIENT = 'ca-pub-2022028565680247'  # AdSense 發布商 ID
 # 首頁與詩頁共用同一個廣告單元（Zoe 2026-10-09：收益合在一起看；哪一頁人多看 GA4）
 AD_SLOT_HOME = '6629751780'  # poem-目錄下方
@@ -72,8 +71,6 @@ def head(title_ja, title_zh, title_en, desc, path, og_img, story_id, color='#c87
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- Travelpayouts Drive（head 第一個 script） -->
-<script data-cfasync="false">(function(){{var s=document.createElement("script");s.async=1;s.src="{DRIVE}";document.head.appendChild(s);}})();</script>
 <script>(function(){{var r=document.documentElement,p=location.pathname,M={{ja:'ja',zh:'zh-Hant',en:'en'}},l=/^\\/zh(\\/|$)/.test(p)?'zh':/^\\/en(\\/|$)/.test(p)?'en':'ja',q=new URLSearchParams(location.search).get('lang');if(l==='ja'&&(q==='zh'||q==='en')){{location.replace('/'+q+p+location.hash);return}}r.setAttribute('data-lang',l);r.lang=M[l];window.HY_PAGE_LANG=M[l];var m='day';try{{m=localStorage.getItem('hy-poem-mode')==='night'?'night':'day'}}catch(e){{}}r.setAttribute('data-mode',m);}})();</script>
 <title>{E(titles[lang])}</title>
 <meta name="title-ja" content="{E(title_ja)}">
