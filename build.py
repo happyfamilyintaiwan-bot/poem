@@ -2,7 +2,10 @@
 用法：編輯 poems.json 後執行  python3 build.py
 會產生 index.html、每首詩的資料夾（例如 0101/index.html）、404.html、分享預覽圖、sitemap.xml、llms.txt
 """
-import json, os, html, hashlib
+import json, os, html, hashlib, sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tools'))
+import web_fonts
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = json.load(open(os.path.join(ROOT, 'poems.json'), encoding='utf-8'))
@@ -32,8 +35,7 @@ LANG_TAG = {'ja': 'ja', 'zh': 'zh-Hant', 'en': 'en'}
 OG_LOCALE = {'ja': 'ja_JP', 'zh': 'zh_TW', 'en': 'en_US'}
 PRIVACY = 'https://knittinghiyori.com/privacy-policy/'
 
-FONTS = ('https://fonts.googleapis.com/css2?family=Iansui&family=Klee+One:wght@400;600'
-         '&family=Shippori+Mincho:wght@500&display=swap')
+PAGES = []  # 這次產生的頁面，最後交給 tools/web_fonts.py 補字型
 
 
 def L(ja, zh, en=None, tag='span'):
@@ -85,9 +87,7 @@ def head(title_ja, title_zh, title_en, desc, path, og_img, story_id, color='#c87
 <link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{FONTS}">
+{web_fonts.css(lang)}
 <link rel="stylesheet" href="/assets/style.css?v={V}">
 {ADSENSE if ads else ''}<!-- GA4 統一追蹤 -->
 <script>(function(c,l,a,r,i,t,y){{if(!/(^|\\.)knittinghiyori\\.com$/.test(location.hostname))return;c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)}})(window,document,"clarity","script","zwkk7wkdvq");</script>
@@ -129,6 +129,7 @@ def write(path, out):
     out = out.replace('<a ', '<a data-google-vignette="false" ')
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, 'w', encoding='utf-8').write(out)
+    PAGES.append(path)
 
 
 # 頁首品牌列（core §7）：正式 logo＋「編織日和・詩」，點了回詩網站首頁。窄螢幕先藏「・詩」
@@ -446,6 +447,7 @@ if __name__ == '__main__':
         for i, p in enumerate(POEMS):
             build_poem(i, p, lang)
     build_404()
+    web_fonts.finish(PAGES, [os.path.join(ROOT, 'assets', 'app.js')])
     build_og()
     build_sitemap()
     build_llms()
