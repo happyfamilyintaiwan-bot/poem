@@ -105,7 +105,8 @@ button{font:inherit;color:inherit}
 .sharebar[data-on="home"] [data-ctx="home"],.sharebar[data-on="poem"] [data-ctx="poem"]{display:inline}
 
 .fade{animation:in .6s ease both}
-@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* 起點不能是 opacity:0：文字要等動畫才算出現，PageSpeed 的最大內容會從約 1.5 秒變 6 秒 */
+@keyframes in{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.fade{animation:none}}
 .pager a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-size:14px;padding:0 4px}
 .pager span.off{min-height:44px;display:inline-flex;align-items:center;color:var(--faint);padding:0 4px}
