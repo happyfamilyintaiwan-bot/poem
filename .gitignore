@@ -1,5 +1,5 @@
 out/
 Claude outputs/
-fonts/
+/fonts/
 .DS_Store
 __pycache__/
