@@ -20,7 +20,7 @@ FACES = {
     'klee-one-600': ('Klee+One:wght@600', 'Klee One', 600, 'ja-title'),
     'shippori-500': ('Shippori+Mincho:wght@500', 'Shippori Mincho', 500, 'en'),
 }
-MAIN = {'ja': 'klee-one-400', 'zh': 'iansui', 'en': 'shippori-500'}   # 每種語言的頁面先載這個
+MAIN = {'ja': ('klee-one-600', 'klee-one-400'), 'zh': ('iansui',), 'en': ('shippori-500',)}   # 每種語言的頁面先載這些（日文標題是粗體，另一個檔）
 
 
 class _Text(HTMLParser):
@@ -52,8 +52,8 @@ def css(lang):
     """放進 <head>：先載這種語言的手寫字，其他的用到才載"""
     faces = ''.join(f'@font-face{{font-family:"{name}";font-weight:{w};font-display:swap;'
                     f'src:url("/assets/fonts/{f}.woff2?v={MARK}") format("woff2")}}\n' for f, (_, name, w, _k) in FACES.items())
-    return (f'<link rel="preload" href="/assets/fonts/{MAIN[lang]}.woff2?v={MARK}" as="font" type="font/woff2" crossorigin>\n'
-            f'<style>\n{faces}</style>')
+    pre = ''.join(f'<link rel="preload" href="/assets/fonts/{f}.woff2?v={MARK}" as="font" type="font/woff2" crossorigin>\n' for f in MAIN[lang])
+    return (f'{pre}<style>\n{faces}</style>')
 
 
 def _get(url):
